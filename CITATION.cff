@@ -8,7 +8,7 @@ authors:
     family-names: "Reis Junior"
     alias: "AlberonyReis"
     orcid: "https://orcid.org/0009-0007-6479-9922"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-22"
 license: MIT
 doi: "10.5281/zenodo.25510166"

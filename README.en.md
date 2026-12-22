@@ -30,6 +30,8 @@ Also:
 - Two runs at the same time don't collide (`flock`).
 - Symlinks are not followed: they are stored as links.
 
+📘 **Step-by-step installation guide (in Portuguese): [docs/instalacao.md](docs/instalacao.md).**
+
 ## Requirements
 
 - Linux, Python 3.11 or newer.

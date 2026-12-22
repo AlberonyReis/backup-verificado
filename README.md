@@ -34,6 +34,8 @@ Outros cuidados:
 - Dois backups ao mesmo tempo não se atropelam (trava com `flock`).
 - Não segue links simbólicos: guarda o link como link.
 
+📘 **Passo a passo completo, do zero ao backup diário: [manual de instalação](docs/instalacao.md).**
+
 ## Requisitos
 
 - Linux, Python 3.11 ou mais novo.
