@@ -15,7 +15,7 @@ Licença MIT. https://github.com/AlberonyReis/backup-verificado
 """
 import argparse, datetime, fcntl, fnmatch, hashlib, json, os, shutil, sqlite3, stat, subprocess, sys, tempfile, time
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 SQLITE = b"SQLite format 3\0"
 PREFIXO = "backup_"
 EXTENSAO = ".tar.zst"
@@ -268,8 +268,12 @@ def _backup_travado(cfg, so):
                     log(f"{nome}: {origem}:", ", ".join(f"{v} {k}" for k, v in n.items() if v) or "vazio")
                 except Exception as e:
                     falhas.append(nome); log(f"FALHOU {nome}: {origem}: {type(e).__name__}: {e}")
+        inv = inventario(t)
+        if not inv:                           # nada copiado: não guarda um backup vazio
+            raise RuntimeError("nenhuma origem foi copiada: " + ", ".join(sorted(set(falhas))) if falhas
+                               else "nenhuma origem foi copiada")
         with open(os.path.join(t, "MANIFESTO.json"), "w") as f:
-            json.dump(inventario(t), f)
+            json.dump(inv, f)
         final = os.path.join(destino, f"{PREFIXO}{data}{EXTENSAO}"); parcial = final + ".parcial"
         tar("-C", t, "--zstd", "-cpf", parcial, ".")
     try:

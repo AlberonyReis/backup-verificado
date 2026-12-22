@@ -131,6 +131,13 @@ class TesteBackup(Base):
         feitos = [f for f in os.listdir(self.destino) if f.endswith(".tar.zst")]
         self.assertEqual(len(feitos), 1, "o backup das origens boas deveria ter sido guardado")
 
+    def test_todas_as_origens_falham_nao_guarda_vazio(self):
+        c = self.cfg(origens={"sumiu": [os.path.join(self.raiz, "nao-existe")]})
+        with silencio(), self.assertRaises(RuntimeError) as e:
+            bv.backup(bv.carregar_config(self.config_arquivo(c)))
+        self.assertIn("nenhuma origem foi copiada: sumiu", str(e.exception))
+        self.assertEqual([f for f in os.listdir(self.destino) if "tar" in f], [])
+
     def test_so_uma_origem(self):
         outra = os.path.join(self.raiz, "outro")
         os.makedirs(outra)
