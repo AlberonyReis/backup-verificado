@@ -1,6 +1,7 @@
 # backup-verificado
 
 [![testes](https://github.com/AlberonyReis/backup-verificado/actions/workflows/testes.yml/badge.svg)](https://github.com/AlberonyReis/backup-verificado/actions/workflows/testes.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25510166.svg)](https://doi.org/10.5281/zenodo.25510166)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
 
 🇺🇸 [Read in English](README.en.md)
