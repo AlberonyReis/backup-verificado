@@ -1,0 +1,11 @@
+{
+  "destino": "/srv/backups/servicos",
+  "copia": "/mnt/outro-disco/backups-servicos",
+  "dias": 14,
+  "origens": {
+    "uptime-kuma": [{"caminho": "/srv/apps/uptime-kuma"}],
+    "gitea": [{"caminho": "/srv/apps/gitea", "excluir": ["data/queues", "data/indexers", "data/log"]}],
+    "open-webui": [{"caminho": "/srv/apps/open-webui", "excluir": ["cache"]}],
+    "configs": ["/etc/fstab", "/home/usuario/.config/meu-app"]
+  }
+}

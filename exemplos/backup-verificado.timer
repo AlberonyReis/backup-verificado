@@ -1,0 +1,11 @@
+# Copie para /etc/systemd/system/ e ligue com: systemctl enable --now backup-verificado.timer
+[Unit]
+Description=Backup verificado dos serviços, diário às 3h30
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

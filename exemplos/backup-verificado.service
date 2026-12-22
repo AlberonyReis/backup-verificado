@@ -1,0 +1,18 @@
+# Copie para /etc/systemd/system/ e ajuste os caminhos. Roda como root para ler pastas de outros donos.
+[Unit]
+Description=Backup verificado dos serviços
+After=local-fs.target
+# Descomente se o destino estiver em disco montado:
+# RequiresMountsFor=/srv/backups /mnt/outro-disco
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup_verificado.py backup --config /etc/backup-verificado/config.json
+Nice=10
+IOSchedulingClass=idle
+UMask=0077
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+# Só o destino e a segunda cópia podem ser gravados; as origens são só lidas.
+ReadWritePaths=/srv/backups/servicos /mnt/outro-disco/backups-servicos

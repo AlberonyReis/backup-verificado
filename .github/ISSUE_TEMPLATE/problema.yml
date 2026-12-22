@@ -1,0 +1,33 @@
+name: Relatar um problema / Bug report
+description: Algo não funcionou como esperado. / Something didn't work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por relatar! ⚠️ **Não cole** o seu `config.json` real, arquivos de backup ou logs com caminhos internos — tudo aqui é público.
+        Thanks for reporting! ⚠️ **Do not paste** your real `config.json`, backup archives or logs with internal paths — everything here is public.
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu? / What happened?
+      description: O que você fez, o que esperava e o que aconteceu. / What you did, expected and got.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir / Steps to reproduce
+      placeholder: "1. ...\n2. ...\n3. ..."
+  - type: textarea
+    id: erro
+    attributes:
+      label: Mensagem de erro / Error output
+      render: text
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente / Environment
+      placeholder: "Ubuntu 24.04, Python 3.12, versão/version v1.0.1"
+    validations:
+      required: true
